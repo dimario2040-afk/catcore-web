@@ -33,7 +33,8 @@ $js = @'
       if (!pending) return;
       const u = window.__catcoreUnity;
       if (!u) { setTimeout(tryStart, 400); return; }
-      try { u.SendMessage('GameManager', 'StartLevel', pending); }
+      const method = pending === 'garden' ? 'StartGarden' : pending === 'aztec' ? 'StartAztec' : pending === 'beach' ? 'StartBeach' : 'StartWarehouse';
+      try { u.SendMessage('GameManager', method); }
       catch (e) { setTimeout(tryStart, 700); return; }
       pending = null;
       const e = document.querySelector('#catcore-enter');

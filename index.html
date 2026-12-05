@@ -108,12 +108,12 @@
       }
 
       var buildUrl = "https://dimario2040-afk.github.io/catcore-web/Build";
-      var loaderUrl = buildUrl + "/MeowOpWeb.loader.js?v=20261205g";
+      var loaderUrl = buildUrl + "/MeowOpWeb.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/MeowOpWeb.data?v=20261205g",
-        frameworkUrl: buildUrl + "/MeowOpWeb.framework.js?v=20261205g",
-        codeUrl: buildUrl + "/MeowOpWeb.wasm?v=20261205g",
+        dataUrl: buildUrl + "/MeowOpWeb.data",
+        frameworkUrl: buildUrl + "/MeowOpWeb.framework.js",
+        codeUrl: buildUrl + "/MeowOpWeb.wasm",
         streamingAssetsUrl: "https://dimario2040-afk.github.io/catcore-web/StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -225,7 +225,8 @@
       if (!pending) return;
       const u = window.__catcoreUnity;
       if (!u) { setTimeout(tryStart, 400); return; }
-      try { u.SendMessage('GameManager', 'StartLevel', pending); }
+      const method = pending === 'garden' ? 'StartGarden' : pending === 'aztec' ? 'StartAztec' : pending === 'beach' ? 'StartBeach' : 'StartWarehouse';
+      try { u.SendMessage('GameManager', method); }
       catch (e) { setTimeout(tryStart, 700); return; }
       pending = null;
       const e = document.querySelector('#catcore-enter');
