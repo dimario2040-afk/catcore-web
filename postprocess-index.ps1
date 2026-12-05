@@ -12,7 +12,17 @@ $style = @'
   html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07080a}
   #unity-container.unity-desktop{width:100vw!important;height:100vh!important;left:0!important;top:0!important;transform:none!important;position:fixed!important}
   #unity-fullscreen-container{width:100%!important;height:100%!important}
-  #unity-canvas{width:100%!important;height:100%!important;background:#07080a;touch-action:none}
+  #unity-canvas{width:100%!important;height:100%!important;background:#07080a;touch-action:none;
+    filter:contrast(1.08) saturate(1.18) brightness(1.03)}
+  #catcore-vhs{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden;opacity:.62;
+    background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.58) 100%),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px)}
+  #catcore-vhs:after{content:"";position:absolute;left:-10%;right:-10%;height:12%;top:-20%;
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,.08),transparent);
+    animation:vhsTrack 7s linear infinite}
+  @keyframes vhsTrack{0%{top:-20%}100%{top:110%}}
+  .vhs-label{position:absolute;right:18px;bottom:16px;color:#e9e6dc;opacity:.55;
+    font:11px "Courier New",monospace;letter-spacing:.1em;text-shadow:0 0 6px #000}
   #unity-footer{display:none!important}
   #unity-warning{position:fixed;left:0;right:0;top:0;z-index:30}
   #catcore-enter{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;
@@ -45,6 +55,7 @@ $overlay = @'
   <div class="pad" id="ce-pad">ГЕЙМПАД: ПРОВЕРКА...</div>
 </div>
 <div id="catcore-badge">РУЧНЫЕ ЛАПЫ · АВТОАТАК НЕТ</div>
+<div id="catcore-vhs"><div class="vhs-label">VHS · SP · TAPE 01 · FORBIDDEN BUILD</div></div>
 '@
 $html = $html.Replace("<body>", "<body>`n" + $overlay)
 
