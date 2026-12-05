@@ -9,7 +9,7 @@ if (-not (Test-Path (Join-Path $BuildDir "index.html"))) {
 Set-Location $RepoDir
 # Keep repo metadata/scripts, replace only the built payload.
 Get-ChildItem $RepoDir -Force | Where-Object {
-  $_.Name -notin @(".git", "README.md", "deploy-webgl.ps1")
+  $_.Name -notin @(".git", ".nojekyll", "README.md", "deploy-webgl.ps1")
 } | Remove-Item -Recurse -Force
 Copy-Item (Join-Path $BuildDir "index.html") $RepoDir -Force
 foreach ($d in @("Build", "TemplateData", "StreamingAssets")) {
