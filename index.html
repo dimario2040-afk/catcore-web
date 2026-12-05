@@ -1,21 +1,205 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>КЭТ КОР — WebGL собирается</title>
-<style>
-body{margin:0;background:#07080a;color:#ece8dc;font-family:"Courier New",monospace;padding:48px 22px}
-h1{font-size:clamp(38px,8vw,84px);line-height:.9;margin:0 0 16px}
-span{color:#b5ff22}
-p{color:#8d8d84;line-height:1.6;max-width:680px}
-a{color:#ffd05a}
+﻿<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>КЭТ КОР — играть онлайн</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  <style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07080a}
+  #unity-container.unity-desktop{width:100vw!important;height:100vh!important;left:0;top:0}
+  #unity-fullscreen-container{width:100%!important;height:100%!important}
+  #unity-canvas{width:100%!important;height:100%!important;background:#07080a;touch-action:none}
+  #unity-footer{display:none!important}
+  #unity-warning{position:fixed;left:0;right:0;top:0;z-index:30}
+  #catcore-enter{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;background:rgba(7,8,10,.96);
+    color:#ece8dc;font-family:"Courier New",monospace;text-align:center;cursor:pointer;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:32px 32px}
+  #catcore-enter.hidden{display:none}
+  #catcore-enter .k{color:#ff2a9d;letter-spacing:.22em;font-size:12px}
+  #catcore-enter .t{font-size:clamp(52px,11vw,128px);line-height:.86;letter-spacing:-.04em;margin:14px 0}
+  #catcore-enter .t span{color:#b5ff22}
+  #catcore-enter .p{font-size:18px;letter-spacing:.12em;color:#b5ff22;margin:8px 0}
+  #catcore-enter .h{font-size:12px;color:#8d8d84;line-height:1.7;max-width:620px;padding:0 20px}
+  #catcore-enter .pad{font-size:12px;color:#ffd05a;margin-top:18px}
+  #catcore-badge{position:fixed;left:18px;bottom:14px;z-index:20;color:#b5ff22;
+    font:11px "Courier New",monospace;letter-spacing:.08em;text-shadow:0 0 8px #000;pointer-events:none}
 </style>
 </head>
-<body>
-<h1>КЭТ <span>КОР</span><br>WebGL собирается</h1>
-<p>Браузерная версия ещё не загружена. Windows-сборка уже доступна на
-<a href="https://admatic.pro/catcore">admatic.pro/catcore</a>.</p>
-<p><a href="https://admatic.pro/catcore">← назад</a></p>
+  <body>
+<div id="catcore-enter">
+  <div class="k">CATCORE / FERAL BODY CAM</div>
+  <div class="t">КЭТ <span>КОР</span></div>
+  <div class="p">КЛИКНИ, ЧТОБЫ ИГРАТЬ</div>
+  <div class="h">WASD · Space · ЛКМ/ПКМ · Q — вой · E — подобрать / сумка<br>
+  Геймпад: A/Крест — прыжок · X/Квадрат — лёгкий · Y/Треугольник — тяжёлый · RB — E · R3 — вой<br>
+  АВТОАТАК НЕТ — только ручные лапы.</div>
+  <div class="pad" id="ce-pad">ГЕЙМПАД: ПРОВЕРКА...</div>
+</div>
+<div id="catcore-badge">РУЧНЫЕ ЛАПЫ · АВТОАТАК НЕТ</div>
+    <div id="unity-container" class="unity-desktop">
+      <div id="unity-fullscreen-container">
+        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+        <div id="unity-loading-container">
+          <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+            <div id="unity-progress-bar-empty">
+              <div id="unity-progress-bar-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">КЭТ КОР</div>
+      </div>
+    </div>
+    <script>
+      let canvas = document.querySelector("#unity-canvas");
+      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
+
+      // Shows a temporary message banner/ribbon for a few seconds, or
+      // a permanent error message on top of the canvas if type=='error'.
+      // If type=='warning', a yellow highlight color is used.
+      // Modify or remove this function to customize the visually presented
+      // way that non-critical warnings and error messages are presented to the
+      // user.
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/MeowOpWeb.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/MeowOpWeb.data",
+        frameworkUrl: buildUrl + "/MeowOpWeb.framework.js",
+        codeUrl: buildUrl + "/MeowOpWeb.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+
+        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
+        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
+        // explicitly point to the element tree root that is displayed in fullscreen mode.
+        fullscreenElementID: "unity-fullscreen-container",
+
+        companyName: "DefaultCompany",
+        productName: "MeowOp",
+        productVersion: "1.0",
+        showBanner: unityShowBanner,
+        // errorHandler: function(err, url, line) {
+        //    alert("error " + err + " occurred at line " + line);
+        //    // Return 'true' if you handled this error and don't want Unity
+        //    // to process it further, 'false' otherwise.
+        //    return true;
+        // },
+      };
+
+      // By default, Unity keeps WebGL canvas render target size matched with
+      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+      // Set this to false if you want to decouple this synchronization from
+      // happening inside the engine, and you would instead like to size up
+      // the canvas DOM size and WebGL render target sizes yourself.
+      // config.matchWebGLToCanvasSize = false;
+
+      // If you would like all file writes inside Unity Application.persistentDataPath
+      // directory to automatically persist so that the contents are remembered when
+      // the user revisits the site the next time, uncomment the following line:
+      // config.autoSyncPersistentDataPath = true;
+      // This autosyncing is currently not the default behavior to avoid regressing
+      // existing user projects that might rely on the earlier manual
+      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
+      // expected to change.
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        // Mobile device style: fill the whole browser client area with the game canvas:
+
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+        // To lower canvas resolution on mobile devices to gain some
+        // performance, uncomment the following line:
+        // config.devicePixelRatio = 1;
+
+
+      } else {
+        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
+        fullscreenContainer.style.width = "960px";
+        fullscreenContainer.style.height = "600px";
+      }
+
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        const loadingContainer = document.querySelector("#unity-loading-container");
+        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+
+        createUnityInstance(canvas, config, (progress) => {
+          if (progress < 1) {
+            loadingContainer.style.display = "block";
+            progressBarFull.style.width = 100 * progress + "%";
+          } else {
+            loadingContainer.style.display = "none";
+          }
+        }).then((unityInstance) => { window.__catcoreUnity = unityInstance;
+                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                  unityInstance.SetFullscreen(1);
+                };
+
+              }).catch((message) => {
+                alert(message);
+              });
+            };
+
+      document.body.appendChild(script);
+
+    </script>
+  <script>
+  const enter = document.getElementById('catcore-enter');
+  const padEl = document.getElementById('ce-pad');
+  function enterGame(){
+    if (!enter || enter.classList.contains('hidden')) return;
+    enter.classList.add('hidden');
+    const c = document.querySelector('#unity-canvas');
+    if (c) c.focus();
+    try { if (window.__catcoreUnity) window.__catcoreUnity.SetFullscreen(1); } catch(e) {}
+  }
+  if (enter) enter.addEventListener('click', enterGame);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') enterGame(); }, {passive:true});
+  function padTick(){
+    const pads = navigator.getGamepads ? Array.from(navigator.getGamepads() || []).filter(Boolean) : [];
+    if (!padEl) return;
+    padEl.textContent = pads.length
+      ? 'ГЕЙМПАД: ' + (pads[0].id || 'ПОДКЛЮЧЁН') + ' · НАЖМИ ЛЮБУЮ КНОПКУ'
+      : 'ГЕЙМПАД: НЕ НАЙДЕН · КЛАВИАТУРА / МЫШЬ';
+  }
+  padTick(); setInterval(padTick, 1000);
+</script>
 </body>
 </html>
+
