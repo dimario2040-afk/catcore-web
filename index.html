@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-us">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>РљР­Рў РљРћР  вЂ” РёРіСЂР°С‚СЊ РѕРЅР»Р°Р№РЅ</title>
+    <title>КЭТ КОР — играть онлайн</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   <style>
@@ -43,14 +43,22 @@
   <body>
 <div id="catcore-enter">
   <div class="k">CATCORE / FERAL BODY CAM</div>
-  <div class="t">РљР­Рў <span>РљРћР </span></div>
-  <div class="p">РљР›РРљРќР, Р§РўРћР‘Р« РР“Р РђРўР¬</div>
-  <div class="h">WASD В· Space В· Р›РљРњ/РџРљРњ В· Q вЂ” РІРѕР№ В· E вЂ” РїРѕРґРѕР±СЂР°С‚СЊ / СЃСѓРјРєР°<br>
-  Р“РµР№РјРїР°Рґ: A/РљСЂРµСЃС‚ вЂ” РїСЂС‹Р¶РѕРє В· X/РљРІР°РґСЂР°С‚ вЂ” Р»С‘РіРєРёР№ В· Y/РўСЂРµСѓРіРѕР»СЊРЅРёРє вЂ” С‚СЏР¶С‘Р»С‹Р№ В· RB вЂ” E В· R3 вЂ” РІРѕР№<br>
-  РђР’РўРћРђРўРђРљ РќР•Рў вЂ” С‚РѕР»СЊРєРѕ СЂСѓС‡РЅС‹Рµ Р»Р°РїС‹.</div>
-  <div class="pad" id="ce-pad">Р“Р•Р™РњРџРђР”: РџР РћР’Р•Р РљРђ...</div>
+  <div class="t">КЭТ <span>КОР</span></div>
+  <div class="p">КЛИКНИ, ЧТОБЫ ИГРАТЬ</div>
+  <div class="h">WASD · Space · ЛКМ/ПКМ · Q — вой · E — подобрать / сумка<br>
+  Геймпад: A/Крест — прыжок · X/Квадрат — лёгкий · Y/Треугольник — тяжёлый · RB — E · R3 — вой<br>
+  АВТОАТАК НЕТ — только ручные лапы.</div>
+  <div class="pad" id="ce-pad">ГЕЙМПАД: ПРОВЕРКА...</div>
 </div>
-<div id="catcore-badge">Р РЈР§РќР«Р• Р›РђРџР« В· РђР’РўРћРђРўРђРљ РќР•Рў</div>
+<div id="catcore-badge">РУЧНЫЕ ЛАПЫ · АВТОАТАК НЕТ</div>
+<div id="catcore-maps">
+  <div class="t">БЫСТРЫЙ СТАРТ</div>
+  <button data-map="warehouse">СКЛАД</button>
+  <button data-map="garden">САД</button>
+  <button data-map="aztec">АЦТЕК</button>
+  <button data-map="beach">ПЛЯЖ</button>
+  <div class="hint">если меню не жмётся — жми сюда</div>
+</div>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
@@ -67,7 +75,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">РљР­Рў РљРћР </div>
+        <div id="unity-build-title">КЭТ КОР</div>
       </div>
     </div>
     <script>
@@ -205,8 +213,8 @@
     const pads = navigator.getGamepads ? Array.from(navigator.getGamepads() || []).filter(Boolean) : [];
     if (!padEl) return;
     padEl.textContent = pads.length
-      ? 'Р“Р•Р™РњРџРђР”: ' + (pads[0].id || 'РџРћР”РљР›Р®Р§РЃРќ') + ' В· РќРђР–РњР Р›Р®Р‘РЈР® РљРќРћРџРљРЈ'
-      : 'Р“Р•Р™РњРџРђР”: РќР• РќРђР™Р”Р•Рќ В· РљР›РђР’РРђРўРЈР Рђ / РњР«РЁР¬';
+      ? 'ГЕЙМПАД: ' + (pads[0].id || 'ПОДКЛЮЧЁН') + ' · НАЖМИ ЛЮБУЮ КНОПКУ'
+      : 'ГЕЙМПАД: НЕ НАЙДЕН · КЛАВИАТУРА / МЫШЬ';
   }
   padTick(); setInterval(padTick, 1000);
 </script>

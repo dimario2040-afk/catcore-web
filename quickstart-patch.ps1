@@ -1,5 +1,5 @@
 ﻿param([string]$Index = "D:\DEV\MeowOpWeb\index.html")
-$html = Get-Content $Index -Raw
+$html = [System.IO.File]::ReadAllText($Index, [System.Text.Encoding]::UTF8)
 if ($html.Contains("catcore-maps")) { Write-Host "Already patched"; exit 0 }
 $css = @'
 <style>
@@ -52,5 +52,5 @@ $js = @'
 </script>
 '@
 $html = $html.Replace("</body>", $js + "`n</body>")
-[System.IO.File]::WriteAllText($Index, $html, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText($Index, $html, (New-Object System.Text.UTF8Encoding($true)))
 Write-Host "Patched $Index"
