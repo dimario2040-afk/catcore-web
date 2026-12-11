@@ -35,6 +35,8 @@ $style = @'
   #catcore-enter .k{color:#ff2a9d;letter-spacing:.22em;font-size:12px}
   #catcore-enter .t{font-size:clamp(52px,11vw,128px);line-height:.86;letter-spacing:-.04em;margin:14px 0}
   #catcore-enter .t span{color:#b5ff22}
+  #catcore-enter .logo{width:min(900px,88vw);height:auto;margin:6px 0 10px;
+    filter:drop-shadow(0 0 28px rgba(0,0,0,.95));pointer-events:none}
   #catcore-enter .p{font-size:18px;letter-spacing:.12em;color:#b5ff22;margin:8px 0}
   #catcore-enter .h{font-size:12px;color:#8d8d84;line-height:1.7;max-width:620px;padding:0 20px}
   #catcore-enter .pad{font-size:12px;color:#ffd05a;margin-top:18px}
@@ -47,7 +49,8 @@ $html = $html.Replace("</head>", $style + "`n</head>")
 $overlay = @'
 <div id="catcore-enter">
   <div class="k">CATCORE / FERAL BODY CAM</div>
-  <div class="t">КЭТ <span>КОР</span></div>
+  <img class="logo" src="https://dimario2040-afk.github.io/catcore-web/catcore_logo.png" alt="CAT CORE">
+
   <div class="p">КЛИКНИ, ЧТОБЫ ИГРАТЬ</div>
   <div class="h">WASD · Space · ЛКМ/ПКМ · Q — вой · E — подобрать / сумка<br>
   Геймпад: A/Крест — прыжок · X/Квадрат — лёгкий · Y/Треугольник — тяжёлый · RB — E · R3 — вой<br>
