@@ -14,11 +14,10 @@ $style = @'
   #unity-fullscreen-container{width:100%!important;height:100%!important}
   #unity-canvas{width:100%!important;height:100%!important;background:#07080a;touch-action:none;
     filter:contrast(1.08) saturate(1.18) brightness(1.03)}
-  #catcore-vhs{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden;opacity:.62;
-    background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.58) 100%),
-      repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px)}
+  #catcore-vhs{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden;opacity:.55;
+    background:none}
   #catcore-vhs:after{content:"";position:absolute;left:-10%;right:-10%;height:12%;top:-20%;
-    background:linear-gradient(180deg,transparent,rgba(255,255,255,.08),transparent);
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,.045),transparent);
     animation:vhsTrack 7s linear infinite}
   @keyframes vhsTrack{0%{top:-20%}100%{top:110%}}
   .vhs-label{position:absolute;right:18px;bottom:16px;color:#e9e6dc;opacity:.55;
