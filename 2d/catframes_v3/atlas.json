@@ -1,0 +1,141 @@
+{
+ "character": "grey tabby cat",
+ "frame_size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "anchor": "bottom-center",
+ "fps_walk": 11,
+ "fps_attack": 9,
+ "animations": {
+  "S": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_S/",
+    "loop": true,
+    "scale": 1.107,
+    "mirrored": null
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_S/",
+    "loop": false,
+    "scale": 1.101,
+    "mirrored": null
+   }
+  },
+  "SE": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_SE/",
+    "loop": true,
+    "scale": 1.134,
+    "mirrored": null
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_SE/",
+    "loop": false,
+    "scale": 1.134,
+    "mirrored": null
+   }
+  },
+  "E": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_E/",
+    "loop": true,
+    "scale": 1.414,
+    "mirrored": null
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_E/",
+    "loop": false,
+    "scale": 1.169,
+    "mirrored": null
+   }
+  },
+  "NE": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_NE/",
+    "loop": true,
+    "scale": 1.299,
+    "mirrored": null
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_NE/",
+    "loop": false,
+    "scale": 0.891,
+    "mirrored": null
+   }
+  },
+  "N": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_N/",
+    "loop": true,
+    "scale": 1.152,
+    "mirrored": null
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_N/",
+    "loop": false,
+    "scale": 0.967,
+    "mirrored": null
+   }
+  },
+  "NW": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_NW/",
+    "loop": true,
+    "scale": 1.299,
+    "mirrored": "NE"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_NW/",
+    "loop": false,
+    "scale": 0.891,
+    "mirrored": "NE"
+   }
+  },
+  "W": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_W/",
+    "loop": true,
+    "scale": 1.414,
+    "mirrored": "E"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_W/",
+    "loop": false,
+    "scale": 1.169,
+    "mirrored": "E"
+   }
+  },
+  "SW": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_SW/",
+    "loop": true,
+    "scale": 1.134,
+    "mirrored": "SE"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_SW/",
+    "loop": false,
+    "scale": 1.134,
+    "mirrored": "SE"
+   }
+  }
+ }
+}

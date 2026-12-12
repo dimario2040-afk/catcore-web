@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<meta name="theme-color" content="#0b120f" />
+<meta property="og:title" content="CAT CORE 2D вЂ” FERAL BODY CAM" />
+<meta property="og:description" content="РљРѕС‚ Р‘Р°СЂСЃРёРє СЃР±РµР¶Р°Р» РёР· РґСѓСЂРєРё. 7 Р±РѕР»СЊС€РёС… РєР°СЂС‚ СЃРѕ СЃС‚РµРЅР°РјРё, РїСЂРѕС…РѕРґР°РјРё Рё РїСЂРµРїСЏС‚СЃС‚РІРёСЏРјРё, РјРёСЃСЃРёРё СЃ РјРµС‚РєР°РјРё, 8 РІРѕР»РЅ, 10 СЂРѕР»РµР№ РІСЂР°РіРѕРІ, Rage, РєРѕРјР±Рѕ Рё VHS. РџСЂРѕС‚РѕС‚РёРї РЅР° 5 РјРёРЅСѓС‚ Рё РєР°РјРїР°РЅРёСЏ СЃ СЌРІР°РєСѓР°С†РёРµР№." />
+<meta property="og:image" content="art/warehouse.png" />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<title>CAT CORE 2D вЂ” FERAL BODY CAM</title>
+<link rel="stylesheet" href="style.css?v=20261212-maps" />
+</head>
+<body>
+<main class="game-shell" id="app">
+  <canvas id="game" aria-label="Cat Core 2D game"></canvas>
+
+  <div class="fx-layer" aria-hidden="true">
+    <div class="fx-vignette"></div>
+    <div class="fx-tunnel" id="tunnel"></div>
+    <div class="fx-scan"></div>
+    <div class="fx-noise"></div>
+    <div class="fx-track"></div>
+    <div class="fx-rage" id="rageTint"></div>
+    <div class="fx-flash" id="flash"></div>
+  </div>
+
+  <section class="title-screen" id="titleScreen">
+    <div class="title-top">
+      <span>Р—РђРџРРЎР¬ в„–047 В· РћРЁР•Р™РќРРљРћР’РђРЇ РљРђРњР•Р Рђ</span>
+      <span class="title-top-mid">VHS В· FERAL BODY CAM</span>
+      <button id="titleMute" class="mute-button" type="button">Р—Р’РЈРљ: Р’РљР›</button>
+    </div>
+    <div class="title-main">
+      <span class="sticker sticker-vhs">Р—РђРџР Р•Р©РЃРќРќРђРЇ РР“Р Рђ</span>
+      <div class="title-mark">
+        <p class="eyebrow">РџР РћРўРћРўРРџ В· 2D В· РћР”РќРђ РђР Р•РќРђ В· РџРЇРўР¬ РњРРќРЈРў</p>
+        <h1>CAT<span>CORE</span></h1>
+        <p class="title-tag">РЎРєР»Р°Рґ РІР°С€. РљРѕСЂРј Р·Р°РєРѕРЅС‡РёР»СЃСЏ. Р’РѕР№РЅР° РЅР°С‡Р°Р»Р°СЃСЊ.</p>
+      </div>
+      <div class="title-actions">
+        <button id="btnPrototype" class="main-button" type="button">РџР РћРўРћРўРРџ <b>5:00</b></button>
+        <button id="btnCampaign" class="main-button ghost" type="button">РљРђРњРџРђРќРРЇ <b>7 РљРђР Рў</b></button>
+      </div>
+      <div class="title-secondary">
+        <button id="btnLore" class="link-button" type="button">Р›РћР </button>
+        <span>В·</span>
+        <button id="btnHome" class="link-button" type="button">Р”РћРњ</button>
+        <span>В·</span>
+        <button id="btnHelp" class="link-button" type="button">РЈРџР РђР’Р›Р•РќРР•</button>
+        <span>В·</span>
+        <span id="bestLine">Р›РЈР§РЁРР™ Р—РђР‘Р•Р“: вЂ”</span>
+      </div>
+      <p class="title-note">WASD вЂ” Р±РµРі В· Р›РљРњ вЂ” РєРѕРіС‚Рё В· РџРљРњ вЂ” С‚СЏР¶С‘Р»С‹Р№ В· SPACE вЂ” СЂС‹РІРѕРє В· Q вЂ” РІРѕР№ В· B вЂ” РїСЂРёРєРѕРї В· E вЂ” РІР·Р°РёРјРѕРґРµР№СЃС‚РІРёРµ В· F вЂ” С„РѕРЅР°СЂСЊ В· TAB вЂ” СЃСѓРјРєР° В· P вЂ” РїР°СѓР·Р°</p>
+      <div class="feature-strip">
+        <span><b>Г—16</b> РџР›РћР©РђР”Р¬ В· РњРРЎРЎРРЇ</span>
+        <span><b>10</b> Р РћР›Р•Р™ Р’Р РђР“РћР’</span>
+        <span><b>7</b> РљРђР Рў В· РўРЈРњРђРќ Р’РћР™РќР«</span>
+        <span><b>VHS</b> RAGE В· РљРћРњР‘Рћ В· Р‘РћРЎРЎ</span>
+      </div>
+    </div>
+    <div class="map-strip-wrap">
+      <div class="map-strip-head"><span>Р‘Р«РЎРўР Р«Р™ РЎРўРђР Рў В· Р’Р«Р‘Р•Р Р РЎР•РљРўРћР </span><span class="acid">РљРђРњРџРђРќРРЇ В· Р‘РћР›Р¬РЁРР• РљРђР РўР« В· РњРРЎРЎРР</span></div>
+      <div class="map-strip" id="mapStrip"></div>
+    </div>
+    <div class="title-footer">
+      <span>CATCORE // 2D // BUILD FERAL</span>
+      <span class="glitch-text" id="titleGlitch">РњРЇРЈ-РњРЇРЈ-РњРЇРЈ</span>
+      <span>MUSIC: KEVIN MACLEOD В· CC BY 4.0</span>
+      <span>РќР• Р”Р›РЇ Р”Р•РўР•Р™ В· VHS</span>
+    </div>
+    <span class="sticker sticker-left">РќР• РљРћР РњРРўР¬</span>
+    <span class="sticker sticker-right">9 Р–РР—РќР•Р™</span>
+  </section>
+
+  <section class="hud hidden" id="hud">
+    <header class="hud-top">
+      <div class="brand-mini">CAT<span>CORE</span><small id="hudMode">2D</small></div>
+      <div class="clock"><span id="clock">00:00</span><small id="clockLabel">РЎРњР•РќРђ</small></div>
+      <div class="objective" id="objective">РџР РћРўРћРўРРџ В· РњРРќРЈРўРђ 1/5</div>
+      <div class="wave-label" id="waveLabel">РўРРЁРРќРђ РџР•Р Р•Р” Р‘РћР•Рњ</div>
+      <div class="kill-count"><strong id="kills">000</strong><span>РћРўР‘РР›Р</span></div>
+    </header>
+
+    <div class="bars">
+      <div class="bar-row health-row"><span>в™Ґ</span><div class="bar"><i id="healthGhost"></i><i id="healthFill"></i></div><b id="healthText">100</b></div>
+      <div class="bar-row xp-row"><span>вњ¦</span><div class="bar"><i id="xpFill"></i></div><b id="levelText">РЈР . 1</b></div>
+      <div class="bar-row rage-row"><span>в </span><div class="bar rage"><i id="rageFill"></i></div><b id="rageText">CALM</b></div>
+      <div class="bar-row battery-row"><span>в—‰</span><div class="bar battery"><i id="batteryFill"></i></div><b id="batteryText">100</b></div>
+    </div>
+    <div class="pack-badge hidden" id="packBadge">РЎРЈРњРљРђ <b>0</b> В· E</div>
+    <div class="status-chips" id="statusChips"></div>
+
+    <aside class="radar-wrap">
+      <canvas id="radar" width="180" height="180"></canvas>
+      <div class="radar-label">РќР•Р™Р Рћ-Р РђР”РђР  <span id="radarRange">R 450</span></div>
+    </aside>
+
+    <div class="boss-bar hidden" id="bossBar">
+      <div class="boss-kicker">Р‘РћРЎРЎ В· РЎРР“РќРђР› Р—РђРЁРљРђР›РР’РђР•Рў</div>
+      <div class="boss-track"><i id="bossFill"></i></div>
+      <div class="boss-name" id="bossName"></div>
+    </div>
+
+    <div class="combo-wrap" id="comboWrap">
+      <div class="combo-top"><span class="combo-mult" id="comboMult">x1.0</span><span class="combo-name" id="comboName">РљРћРњР‘Рћ</span></div>
+      <div class="combo-bar"><i id="comboFill"></i></div>
+      <div class="combo-hint" id="comboHint">Р”Р•Р Р–Р РљРћРњР‘Рћ</div>
+    </div>
+
+    <div class="feed" id="feed"></div>
+
+    <div class="prompt hidden" id="prompt">
+      <span id="promptKey">E</span><b id="promptText"></b>
+      <i id="promptProgress"></i>
+    </div>
+
+    <div class="abilities" id="abilities">
+      <button class="ability attack-btn" data-action="light" type="button"><span class="key">Р›РљРњ</span><b>РљРћР“РўР</b><i id="cdLight"></i></button>
+      <button class="ability" data-action="heavy" type="button"><span class="key">РџРљРњ</span><b>РўРЇР–РЃР›Р«Р™</b><i id="cdHeavy"></i></button>
+      <button class="ability" data-action="dash" type="button"><span class="key">SPC</span><b>Р Р«Р’РћРљ</b><i id="cdDash"></i></button>
+      <button class="ability" data-action="howl" type="button"><span class="key">Q</span><b>Р’РћР™</b><i id="cdHowl"></i></button>
+      <button class="ability" data-action="burrow" type="button"><span class="key">B</span><b>РџР РРљРћРџ</b><i id="cdBurrow"></i></button>
+      <button class="ability" data-action="groom" type="button"><span class="key">R</span><b>Р›РР—РђРўР¬</b><i id="cdGroom"></i></button>
+      <button class="ability" data-action="flash" type="button"><span class="key">F</span><b>Р¤РћРќРђР Р¬</b><i id="cdFlash"></i></button>
+      <button class="ability" data-action="bag" type="button"><span class="key">TAB</span><b>РЎРЈРњРљРђ</b><i id="cdBag"></i></button>
+    </div>
+
+    <div class="mutation-bar" id="mutationBar"></div>
+    <div class="sticker hud-sticker" id="hudSticker">VHS / 047</div>
+    <button class="hud-map-btn" id="hudMapBtn" type="button">РљРђР РўРђ <b>V</b></button>
+    <div class="touch-hint" id="touchHint">Р›Р•Р’РђРЇ РџРћР›РћР’РРќРђ вЂ” Р”Р–РћР™РЎРўРРљ В· РџР РђР’РђРЇ вЂ” РђРўРђРљРђ</div>
+  </section>
+
+  <section class="screen map-screen hidden" id="mapScreen">
+    <div class="map-screen-head">
+      <span class="eyebrow">VHS В· РљРђР РўРђ РћР‘РЄР•РљРўРђ</span>
+      <button class="main-button ghost map-close" id="mapClose" type="button">Р—РђРљР Р«РўР¬ <b>V</b></button>
+    </div>
+    <canvas id="mapCanvas" width="1200" height="800"></canvas>
+  </section>
+
+  <section class="screen lore-screen hidden" id="loreScreen">
+    <div class="screen-head">
+      <span class="eyebrow">РђР РҐРР’ РћРЁР•Р™РќРРљРђ В· 1997вЂ”2026</span>
+      <h2>РџРћР‘Р•Р“ РР— <em>Р”РЈР РљР</em></h2>
+      <p>РЁРµСЃС‚СЊ СЃРµРєС‚РѕСЂРѕРІ, РѕРґРёРЅ РєРѕС‚, РѕРґРЅР° Р·Р°РїСЂРµС‰С‘РЅРЅР°СЏ Р·Р°РїРёСЃСЊ.</p>
+    </div>
+    <div class="lore-grid" id="loreGrid"></div>
+    <div class="screen-actions"><button class="main-button" id="loreClose" type="button">РќРђР—РђР” <b>в†ђ</b></button></div>
+  </section>
+
+  <section class="screen home-screen hidden" id="homeScreen">
+    <div class="screen-head">
+      <span class="eyebrow">РњР•Р–РЎРњР•РќРќР«Р™ РџР РР’РђР›</span>
+      <h2>Р”РћРњ <em>Р‘РђР РЎРРљРђ</em></h2>
+      <p class="fish-line">Р Р«Р‘РљР: <b id="fishBalance">0</b> В· Р·Р°Р±РµРіРѕРІ: <span id="runCount">0</span> В· СѓР±РёР№СЃС‚РІ: <span id="killTotal">0</span></p>
+    </div>
+    <div class="home-grid">
+      <div class="home-panel">
+        <h3>РџРћРЎРўРћРЇРќРќР«Р• РњРЈРўРђР¦РР</h3>
+        <div id="upgradeListHome" class="upgrade-list-home"></div>
+      </div>
+      <div class="home-panel">
+        <h3>Р Р•РљРћР Р”Р«</h3>
+        <div id="recordList" class="record-list"></div>
+        <h3 class="ach-head">РђР§РР’РљР <span id="achCount">0/15</span></h3>
+        <div id="achList" class="ach-list"></div>
+      </div>
+    </div>
+    <div class="screen-actions"><button class="main-button" id="homeClose" type="button">РќРђР—РђР” <b>в†ђ</b></button></div>
+  </section>
+
+  <section class="screen help-screen hidden" id="helpScreen">
+    <div class="screen-head">
+      <span class="eyebrow">РџРђРњРЇРўРљРђ РћРџР•Р РђРўРћР Рђ</span>
+      <h2>РљРђРљ <em>РР“Р РђРўР¬</em></h2>
+    </div>
+    <div class="help-grid">
+      <div><b>WASD / СЃС‚СЂРµР»РєРё</b><span>Р±РµРі РїРѕ Р°СЂРµРЅРµ</span></div>
+      <div><b>Р›РљРњ</b><span>РєРѕРіС‚Рё, РєРѕРјР±Рѕ; РґРµСЂР¶Рё РґР»СЏ СЃРµСЂРёРё</span></div>
+      <div><b>РџРљРњ</b><span>С‚СЏР¶С‘Р»С‹Р№ СѓРґР°СЂ + РІС‹РїР°Рґ</span></div>
+      <div><b>SPACE</b><span>СЂС‹РІРѕРє, РЅРµСѓСЏР·РІРёРјРѕСЃС‚СЊ</span></div>
+      <div><b>Q</b><span>В«РљСЂРѕРІР°РІС‹Р№ РІРѕР№В» вЂ” СЃС‚СѓРЅ Рё СѓСЂРѕРЅ РїРѕ РїР»РѕС‰Р°РґРё</span></div>
+      <div><b>B</b><span>РїСЂРёРєРѕРї: 2.4 СЃРµРє РїРѕРґ Р·РµРјР»С‘Р№, СЂРµРіРµРЅ</span></div>
+      <div><b>R</b><span>Р»РёР·Р°С‚СЊ СЂР°РЅС‹ (+25 HP)</span></div>
+      <div><b>E</b><span>СЃСѓРјРєР°, СЃСѓРЅРґСѓРєРё, РїСЂРёРєРѕРїС‹, СЌРІР°РєСѓР°С†РёСЏ</span></div>
+      <div><b>F</b><span>С„РѕРЅР°СЂСЊ РѕС€РµР№РЅРёРєР° (СЃР°РґРёС‚СЃСЏ)</span></div>
+      <div><b>TAB / P</b><span>СЃСѓРјРєР° РјСѓС‚Р°С†РёР№ / РїР°СѓР·Р°</span></div>
+    </div>
+    <p class="help-note">Rage СЂР°СЃС‚С‘С‚ РѕС‚ РїРѕРїР°РґР°РЅРёР№ Рё СѓР±РёР№СЃС‚РІ. 50+ вЂ” FERAL: СЃРєРѕСЂРѕСЃС‚СЊ, СѓСЂРѕРЅ, С‚РѕРЅРЅРµР»СЊ, Р°РіСЂРѕ-HUD. РљРѕРјР±Рѕ x5/x10/x20/x30 РґР°С‘С‚ РєРёСЃР»РѕС‚РЅС‹Рµ РЅР°РґРїРёСЃРё Рё Р±РѕРЅСѓСЃС‹ РЅР° Р°СЂРµРЅРµ. РџСЏС‚СЊ РјРёРЅСѓС‚. РћРґРЅР° Р°СЂРµРЅР°. Р”РµСЃСЏС‚СЊ РїРµСЂРєРѕРІ.</p>
+    <div class="screen-actions"><button class="main-button" id="helpClose" type="button">РџРћРќРЇР› <b>в†’</b></button></div>
+  </section>
+
+  <section class="modal hidden" id="perkModal">
+    <div class="modal-kicker">Р­Р’РћР›Р®Р¦РРЇ В· РЈР РћР’Р•РќР¬ <span id="perkLevel">2</span> В· РџРђРљР•Рў <span id="perkPack">1</span></div>
+    <h2>РљРћРЁРђР§Р¬РЇ<br><em>РђР”РђРџРўРђР¦РРЇ</em></h2>
+    <div class="upgrade-list" id="upgradeList"></div>
+    <div class="pick-note" id="perkNote">Р’Р«Р‘Р•Р Р РћР”РќРћ РЈРЎРР›Р•РќРР•</div>
+  </section>
+
+  <section class="screen pause-screen hidden" id="pauseScreen">
+    <div class="screen-head">
+      <span class="eyebrow">VHS В· Р—РђРџРРЎР¬ РџР РРћРЎРўРђРќРћР’Р›Р•РќРђ</span>
+      <h2>РџРђРЈР—Рђ</h2>
+      <p id="pauseStats">Р’РћР›РќРђ 1 В· РЈР РћР’Р•РќР¬ 1</p>
+    </div>
+    <div class="pause-grid">
+      <div>
+        <h3>РњРЈРўРђР¦РР</h3>
+        <div id="pauseMutations" class="pause-mutations"></div>
+      </div>
+      <div>
+        <h3>РћРџР¦РР</h3>
+        <div class="options">
+          <button class="toggle" id="optFog" type="button">РўРЈРњРђРќ Р’РћР™РќР«: Р’РљР›</button>
+          <button class="toggle" id="optSound" type="button">Р—Р’РЈРљ: Р’РљР›</button>
+          <button class="toggle" id="optMuteMusic" type="button">РњРЈР—Р«РљРђ: Р’РљР›</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-actions">
+      <button class="main-button" id="pauseResume" type="button">РџР РћР”РћР›Р–РРўР¬ <b>в†’</b></button>
+      <button class="main-button ghost" id="pauseBag" type="button">РЎРЈРњРљРђ <b>0</b></button>
+      <button class="main-button ghost" id="pauseRestart" type="button">Р—РђРќРћР’Рћ <b>в†»</b></button>
+      <button class="main-button ghost" id="pauseMenu" type="button">Р’ РњР•РќР® <b>в†ђ</b></button>
+    </div>
+  </section>
+
+  <section class="screen end-screen hidden" id="endScreen">
+    <div class="end-kicker" id="endKicker">РЎРњР•РќРђ РћРљРћРќР§Р•РќРђ</div>
+    <h2 id="endTitle">РЎРєР»Р°Рґ РІС‹СЃС‚РѕСЏР».</h2>
+    <p class="end-sub" id="endSub">Р­Р’РђРљРЈРђР¦РРЇ РЈРЎРџР•РЁРќРђ</p>
+    <div class="end-stats" id="endStats"></div>
+    <div class="end-payout" id="endPayout">Р Р«Р‘РљР: 0</div>
+    <div class="screen-actions">
+      <button class="main-button" id="endAgain" type="button">Р•Р©РЃ РћР”РќРђ РЎРњР•РќРђ <b>в†»</b></button>
+      <button class="main-button ghost" id="endMenu" type="button">Р’ РњР•РќР® <b>в†ђ</b></button>
+    </div>
+  </section>
+
+  <div class="toast hidden" id="toast"></div>
+  <div class="achievement-toast hidden" id="achToast"><span>РђР§РР’РљРђ</span><b id="achToastName"></b></div>
+
+  <section class="rotate-overlay" id="rotateOverlay">
+    <div class="rotate-card">
+      <span class="eyebrow">VHS В· РћРЁР•Р™РќРРљРћР’РђРЇ РљРђРњР•Р Рђ</span>
+      <h2>РџРћР’Р•Р РќР<br><em>РўР•Р›Р•Р¤РћРќ</em></h2>
+      <p>РџСЂРѕС‚РѕС‚РёРї СЃРѕР±СЂР°РЅ РґР»СЏ РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅРѕРіРѕ СЌРєСЂР°РЅР°. РўР°Рє РІРёРґРЅРѕ РІСЃСЋ Р°СЂРµРЅСѓ, РєРѕРјР±Рѕ Рё СЂР°РґР°СЂ.</p>
+      <button id="rotatePlay" class="main-button ghost" type="button">РР“Р РђРўР¬ Р’РЎРЃ Р РђР’РќРћ</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/main.js?v=20261212-cats"></script>
+</body>
+</html>

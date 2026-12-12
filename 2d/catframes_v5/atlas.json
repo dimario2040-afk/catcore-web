@@ -1,0 +1,125 @@
+{
+ "character": "grey tabby cat (H3 regenerated)",
+ "frame_size": [
+  512,
+  512
+ ],
+ "background": "transparent",
+ "anchor": "bottom-center",
+ "fps_walk": 11,
+ "fps_attack": 9,
+ "animations": {
+  "E": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_E/",
+    "loop": true,
+    "source": "minimax-h3 ref2video"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_E/",
+    "loop": false,
+    "source": "v3-hardened"
+   }
+  },
+  "S": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_S/",
+    "loop": true,
+    "source": "minimax-h3 ref2video"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_S/",
+    "loop": false,
+    "source": "v3-hardened"
+   }
+  },
+  "W": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_W/",
+    "loop": true,
+    "mirrored": "E"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_W/",
+    "loop": false,
+    "source": "v3-hardened"
+   }
+  },
+  "SE": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_SE/",
+    "loop": true,
+    "source": "minimax-h3 ref2video"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_SE/",
+    "loop": false,
+    "source": "v3-hardened"
+   }
+  },
+  "SW": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_SW/",
+    "loop": true,
+    "mirrored": "SE"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_SW/",
+    "loop": false,
+    "source": "v3-hardened"
+   }
+  },
+  "NE": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_NE/",
+    "loop": true,
+    "source": "minimax-h3 ref2video"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_NE/",
+    "loop": false,
+    "source": "v3-hardened"
+   }
+  },
+  "NW": {
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_NW/",
+    "loop": true,
+    "mirrored": "NE"
+   },
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_NW/",
+    "loop": false,
+    "source": "v3-hardened"
+   }
+  },
+  "N": {
+   "attack": {
+    "frames": 3,
+    "path": "frames/attack_N/",
+    "loop": false,
+    "source": "v3-hardened"
+   },
+   "walk": {
+    "frames": 8,
+    "path": "frames/walk_N/",
+    "loop": true,
+    "source": "v3-hardened"
+   }
+  }
+ }
+}
