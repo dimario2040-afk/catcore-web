@@ -1538,14 +1538,12 @@ export class Renderer {
     const flash = p.iframe > 0 && Math.floor(this.time * 20) % 2 === 0;
     const bob = moved ? Math.abs(Math.sin(p.moveAnim * 0.9)) * 1.5 : Math.sin(this.time * 2.1) * 1.2;
     ctx.save();
-    ctx.globalAlpha = flash ? 0.55 : 1;
+    ctx.globalAlpha = flash ? 0.8 : 1;
     ctx.translate(0, -bob);
     ctx.rotate(rot);
-    // the arena is dark and the atlas is tone-matched to it — lift the hero a
-    // little and add a rim light so he stays readable
-    ctx.filter = 'brightness(1.35)';
-    ctx.shadowColor = 'rgba(225,240,200,0.35)';
-    ctx.shadowBlur = 7;
+    // the arena is dark and the atlas is tone-matched to it — lift the hero so
+    // he reads as a solid bright cat instead of a ghost
+    ctx.filter = 'brightness(1.7)';
     ctx.drawImage(img, -256 * s, -501 * s, 512 * s, 512 * s);
     ctx.restore();
 
