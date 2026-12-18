@@ -1537,10 +1537,13 @@ export class Renderer {
     const s = 0.18;
     const flash = p.iframe > 0 && Math.floor(this.time * 20) % 2 === 0;
     const bob = moved ? Math.abs(Math.sin(p.moveAnim * 0.9)) * 1.5 : Math.sin(this.time * 2.1) * 1.2;
+    // the back view has almost no leg motion in the atlas; a small sway keeps
+    // it alive without looking like the whole body is rolling
+    const sway = moved && dir === 'N' ? Math.sin(p.moveAnim * 1.4) * 0.045 : 0;
     ctx.save();
     ctx.globalAlpha = flash ? 0.8 : 1;
     ctx.translate(0, -bob);
-    ctx.rotate(rot);
+    ctx.rotate(rot + sway);
     // the arena is dark and the atlas is tone-matched to it — lift the hero so
     // he reads as a solid bright cat instead of a ghost
     ctx.filter = 'brightness(1.7)';
